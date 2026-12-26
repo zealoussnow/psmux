@@ -29,7 +29,7 @@ pub fn host_events_pending() -> bool {
 
 fn release(n: usize) {
     if n > 0 {
-        let _ = PENDING.fetch_update(
+        let _ = PENDING.try_update(
             std::sync::atomic::Ordering::AcqRel,
             std::sync::atomic::Ordering::Acquire,
             |v| Some(v.saturating_sub(n)),

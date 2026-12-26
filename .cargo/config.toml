@@ -10,3 +10,10 @@ rustflags = ["-C", "target-feature=+crt-static"]
 
 [target.aarch64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-pc-windows-gnu]
+rustflags = [
+  # Nuwen Mingw 库路径（libimm32.a 等），解决build时找不到imm32库
+  "-L", "C:\\MinGW\\lib",
+  "-L", "C:\\MinGW\\x86_64-w64-mingw32\\lib",
+]
